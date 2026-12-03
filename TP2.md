@@ -60,8 +60,6 @@ Docker Compose version 2.40.3
 yeo adm cdrom sudo dip plugdev users lxd docker lpadmin
 ```
 
-> 📸 *Capture : sortie de `docker version`*
-
 ### Questions
 
 **Q1. Quelle version de Docker est installée ? Quel noyau utilise-t-il ?**
@@ -85,8 +83,6 @@ docker ps -a
 
 `docker ps -a` montre le conteneur `hello-world` à l'état `Exited (0)` : il a exécuté son programme puis s'est arrêté.
 
-> 📸 *Capture : message de `hello-world`*
-
 ### 1.2 Un serveur web en une commande
 
 ```bash
@@ -102,7 +98,7 @@ CONTAINER ID   IMAGE   COMMAND                  STATUS         PORTS            
 
 La page « Welcome to nginx! » s'affiche dans le navigateur de l'hôte à l'adresse `http://127.0.0.1:8080`.
 
-> 📸 *Capture : navigateur sur http://127.0.0.1:8080*
+![Page d'accueil de Nginx dans le navigateur de l'hôte](captures/01-nginx-8080.png)
 
 **Incident rencontré.** Après un redémarrage de la VM, `docker run --name web` a échoué avec `Conflict. The container name "/web" is already in use`. L'ancien conteneur était arrêté (`Exited`), mais pas supprimé. Nous l'avons supprimé avec `docker rm -f web`. Arrêter un conteneur ne le supprime pas.
 
@@ -168,7 +164,7 @@ curl -s http://localhost:8080
 
 La page survit à la suppression et à la recréation du conteneur. Elle se met aussi à jour **immédiatement** quand on modifie `~/site/index.html` dans la VM, sans toucher au conteneur.
 
-> 📸 *Capture : navigateur affichant la page servie depuis le volume*
+![Page servie depuis le volume](captures/02-volume.png)
 
 *Remarque :* sans la balise `<meta charset="utf-8">`, le navigateur affichait « BinÃ´me ». Le fichier est encodé en UTF-8, mais la page ne le déclarait pas, et le navigateur l'interprétait dans un autre encodage.
 
@@ -401,7 +397,7 @@ curl -s http://localhost:5000
 
 *Remarque :* les sorties qui affichent le nom (cette réponse et celles des trois copies ci-dessous) ont été relevées à nouveau avec l'image publiée `ghcr.io/yeo-ibrahima/api-fil-rouge:1.1`. Ses routes `/` et `/sante` sont identiques à celles de `api:1.0`. L'image n'a pas eu besoin d'être reconstruite : seule la valeur de la variable `BINOME`, fournie au lancement, a changé.
 
-> 📸 *Capture : navigateur sur http://127.0.0.1:5000*
+![Réponse JSON de l'API dans le navigateur de l'hôte](captures/03-api-5000.png)
 
 ### Trois copies de la même image
 
@@ -483,7 +479,7 @@ The push refers to repository [ghcr.io/yeo-ibrahima/api-fil-rouge]
 
 `docker tag` ne copie rien : il ajoute un second nom à la même image (même ID `ca297e463f2a`). Le paquet a ensuite été rendu **public** dans les paramètres GitHub (Package settings → Change visibility → Public).
 
-> 📸 *Capture : page GitHub du paquet api-fil-rouge (Public, version 1.1)*
+![Paquet api-fil-rouge public sur GitHub](captures/04-ghcr-public.png)
 
 ### Vérification depuis le registre
 
